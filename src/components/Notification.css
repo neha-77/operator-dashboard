@@ -1,0 +1,86 @@
+/* ─── Toast Notification ──────────────────────────────────────── */
+.notification-bar {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  min-width: 340px;
+  max-width: 480px;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transform: translateX(120%);
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.35s ease;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15),
+              0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.notification-bar.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.notification-bar.error {
+  background: linear-gradient(135deg, #924444 0%, #7a3535 100%);
+  color: #fff;
+}
+
+.notification-bar.success {
+  background: linear-gradient(135deg, #1a7a4e 0%, #14663f 100%);
+  color: #fff;
+}
+
+.notification-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+}
+
+.notification-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 0.875rem;
+  flex-shrink: 0;
+}
+
+.notification-message {
+  flex: 1;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.notification-close {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  font-size: 0.875rem;
+  padding: 0.25rem;
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+
+.notification-close:hover {
+  color: #fff;
+}
+
+/* Auto-dismiss progress bar */
+.notification-progress {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.3);
+  animation: progress-shrink 3.7s linear forwards;
+}
+
+@keyframes progress-shrink {
+  from { width: 100%; }
+  to   { width: 0%; }
+}

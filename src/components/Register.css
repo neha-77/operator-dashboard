@@ -1,0 +1,287 @@
+/* ── Register Page ────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a0a0a 0%, #2d1010 40%, #924444 100%);
+  font-family: 'Inter', sans-serif;
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 0;
+}
+
+.register-page::before,
+.register-page::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.22;
+  animation: reg-blob 10s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.register-page::before {
+  width: 500px;
+  height: 500px;
+  background: #924444;
+  top: -100px;
+  right: -100px;
+}
+.register-page::after {
+  width: 380px;
+  height: 380px;
+  background: #c06060;
+  bottom: -80px;
+  left: -60px;
+  animation-delay: -5s;
+}
+
+@keyframes reg-blob {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-30px, 25px) scale(1.07); }
+}
+
+/* ── Card ──────────────────────────────────────────────────── */
+.register-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  margin: 1.5rem;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.5rem;
+  padding: 2.75rem 2.5rem 2.25rem;
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  animation: reg-card-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes reg-card-in {
+  from { opacity: 0; transform: translateY(32px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Brand ────────────────────────────────────────────────── */
+.register-brand {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.register-brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #924444, #c06060);
+  box-shadow: 0 8px 24px rgba(146, 68, 68, 0.45);
+  margin-bottom: 1rem;
+  animation: reg-icon-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+}
+.register-brand-icon svg {
+  width: 32px;
+  height: 32px;
+  stroke: #fff;
+}
+
+@keyframes reg-icon-pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.register-brand h1 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 0.3rem;
+  letter-spacing: -0.02em;
+}
+
+.register-brand p {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0;
+}
+
+/* ── Form ─────────────────────────────────────────────────── */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.register-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.register-field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.register-input-wrap {
+  position: relative;
+}
+
+.register-input-wrap svg {
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  stroke: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+  transition: stroke 0.2s;
+}
+
+.register-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem 0.875rem 0.75rem 2.5rem;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.65rem;
+  color: #fff;
+  font-size: 0.9rem;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.register-field input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.register-field input:focus {
+  border-color: #924444;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 3px rgba(146, 68, 68, 0.3);
+}
+
+.register-input-wrap:focus-within svg {
+  stroke: #c06060;
+}
+
+/* ── Error banner ─────────────────────────────────────────── */
+.register-error {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 0.65rem;
+  padding: 0.65rem 0.875rem;
+  color: #fca5a5;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  animation: reg-shake 0.35s ease;
+}
+
+@keyframes reg-shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-6px); }
+  75%       { transform: translateX(6px); }
+}
+
+/* ── Submit button ────────────────────────────────────────── */
+.register-submit {
+  margin-top: 0.4rem;
+  padding: 0.85rem;
+  background: linear-gradient(135deg, #924444, #b05050);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  border: none;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(146, 68, 68, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.register-submit:hover:not(:disabled) {
+  background: linear-gradient(135deg, #a04e4e, #c06060);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(146, 68, 68, 0.55);
+}
+
+.register-submit:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 2px 8px rgba(146, 68, 68, 0.3);
+}
+
+.register-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.register-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: reg-spin 0.7s linear infinite;
+}
+@keyframes reg-spin { to { transform: rotate(360deg); } }
+
+/* ── Footer ───────────────────────────────────────────────── */
+.register-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.845rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.register-footer a {
+  color: #e08080;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.register-footer a:hover {
+  color: #f4a0a0;
+}
+
+/* ── Password strength bar ────────────────────────────────── */
+.register-strength {
+  margin-top: 0.35rem;
+}
+
+.register-strength-bar {
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.1);
+  overflow: hidden;
+}
+
+.register-strength-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.register-strength-label {
+  font-size: 0.7rem;
+  margin-top: 0.25rem;
+  font-weight: 500;
+}

@@ -1,0 +1,236 @@
+/* ============================================================
+   BreakdownDetails.css
+   ============================================================ */
+
+.bd-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Heading */
+.bd-heading {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #222;
+  margin: 0;
+}
+
+/* ── Machine Tabs ── */
+.bd-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.bd-tab {
+  padding: 0.45rem 0.9rem;
+  border: none;
+  border-radius: 4px;
+  background-color: #924444;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: background 0.2s;
+}
+
+.bd-tab:hover {
+  background-color: #7a3636;
+}
+
+.bd-tab--active {
+  background-color: #4a2020;
+  outline: 2px solid #222;
+  outline-offset: 1px;
+}
+
+/* ── Main Card ── */
+.bd-card {
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Card Header */
+.bd-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bd-machine-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.bd-save-btn {
+  padding: 0.4rem 1.2rem;
+  background-color: #924444;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: background 0.2s;
+}
+
+.bd-save-btn:hover {
+  background-color: #7a3636;
+}
+
+/* ── Time Fields ── */
+.bd-time-row {
+  display: flex;
+  gap: 2rem;
+}
+
+.bd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.bd-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #444;
+}
+
+.bd-field input[type="time"] {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-family: 'Inter', sans-serif;
+  color: #333;
+  width: 150px;
+}
+
+/* ── Reasons Heading ── */
+.bd-reasons-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #222;
+  margin: 0;
+}
+
+/* ── Reasons Grid ── */
+.bd-reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.bd-reason-card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 1rem 0.5rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: white;
+  user-select: none;
+  min-height: 120px;
+}
+
+.bd-reason-card:hover {
+  border-color: #924444;
+  box-shadow: 0 0 0 1px #924444;
+}
+
+.bd-reason-card--selected {
+  border-color: #924444;
+  box-shadow: 0 0 0 2px #924444;
+  background: #fff5f5;
+}
+
+.bd-reason-icon {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bd-reason-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.bd-reason-label {
+  font-size: 0.78rem;
+  color: #333;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.bd-reason-card--selected .bd-reason-label {
+  color: #924444;
+  font-weight: 600;
+}
+
+/* ── Comment Section ── */
+.bd-comment-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.bd-comment-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #444;
+}
+
+.bd-optional {
+  font-weight: 400;
+  color: #777;
+}
+
+.bd-comment-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-family: 'Inter', sans-serif;
+  color: #333;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.bd-comment-input:focus {
+  outline: none;
+  border-color: #924444;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .bd-reasons-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .bd-reasons-grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}

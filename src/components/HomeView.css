@@ -1,0 +1,101 @@
+/* ============================================================
+   HomeView.css — Complete, definitive rewrite
+   The sidebar is handled by Layout (flex row). This component
+   only needs to fill the .main-content slot to the right.
+   ============================================================ */
+
+.home-wrapper {
+    /* Escape the 2rem padding that .main-content applies */
+    margin: -2rem;
+    /* Fill the full height of the content area */
+    height: calc(100vh);
+    display: flex;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+}
+
+/* ── Background: the cookware image covers the entire panel ── */
+.home-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('/cookware-bg.png');
+    background-size: cover;
+    background-position: center;
+    /* Wash out the baked-in text from the image */
+    background-color: rgba(255, 255, 255, 0.82);
+    background-blend-mode: overlay;
+    z-index: 0;
+}
+
+/* ── LEFT column: text content ── */
+.home-left {
+    flex: 1.2;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem 3rem 3rem 4rem;
+}
+
+.home-title {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #222222;
+    margin: 0 0 1rem 0;
+    line-height: 1.2;
+}
+
+.home-description {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #444444;
+    margin: 0;
+    max-width: 480px;
+}
+
+/* ── RIGHT column: glass overlay + logo card ── */
+.home-right {
+    flex: 0.8;
+    position: relative;
+    z-index: 1;
+    /* Semi-transparent white glass over the right half only */
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-card {
+    background: #ffffff;
+    width: 280px;
+    height: 280px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+.logo-card img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .home-wrapper {
+        flex-direction: column;
+    }
+    .home-right {
+        flex: 1;
+        padding: 3rem;
+    }
+}

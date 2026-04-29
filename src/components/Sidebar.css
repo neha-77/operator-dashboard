@@ -1,0 +1,95 @@
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    background-color: #924444;
+    color: white;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.sidebar h2 {
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+    text-align: center;
+    color: white;
+}
+
+.sidebar .nav-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    &::-webkit-scrollbar {
+        display: none;
+    }
+    /* Hide scrollbar for IE, Edge and Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.sidebar .nav-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.sidebar .nav-buttons button {
+    padding: 1rem;
+    background-color: #ffffff20;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+    text-align: left;
+    font-family: 'Inter', sans-serif;
+}
+
+.sidebar .nav-buttons button:hover,
+.sidebar .nav-buttons button.active {
+    background-color: #ffffff40;
+}
+
+.sidebar .emergency {
+    margin-top: auto;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    border: 1px solid #b91c1c;
+    padding: 0.875rem 1rem;
+    width: 100%;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.3), 0 2px 4px -1px rgba(239, 68, 68, 0.2);
+}
+
+.sidebar .emergency:hover {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    box-shadow: 0 6px 8px -1px rgba(239, 68, 68, 0.4), 0 4px 6px -1px rgba(239, 68, 68, 0.2);
+    transform: translateY(-1px);
+}
+
+.sidebar .emergency:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 2px 0 rgba(239, 68, 68, 0.3);
+}
+
+.sidebar .emergency .emergency-icon {
+    font-size: 1.15rem;
+}
